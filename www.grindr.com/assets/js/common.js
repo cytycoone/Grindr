@@ -1,6 +1,8 @@
 //set cookie
 function setCookies() {
-  docCookies.setItem("agreeCookiePolicy", "Yes", 31536e3, "/");
+  if (typeof docCookies !== 'undefined') {
+    docCookies.setItem("agreeCookiePolicy", "Yes", 31536e3, "/");
+  }
   $("#cookieBanner").hide();
 }
 
@@ -46,9 +48,11 @@ $(function () {
     $("#navigation").hide();
   }
   //Whether to display the cookie policy prompt
-  var has_cookie = docCookies.getItem("agreeCookiePolicy");
-  if (has_cookie !== "Yes" && sessionStorage.getItem("in_app") !== "Yes") {
-    $("#cookieBanner").show();
+  if (typeof docCookies !== 'undefined') {
+    var has_cookie = docCookies.getItem("agreeCookiePolicy");
+    if (has_cookie !== "Yes" && sessionStorage.getItem("in_app") !== "Yes") {
+      $("#cookieBanner").show();
+    }
   }
 
   $(".cookie-btn").click(setCookies);
